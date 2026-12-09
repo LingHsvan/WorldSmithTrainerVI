@@ -102,6 +102,7 @@ pub extern "C" fn ws_stop() {
     toggles::shutdown();
     toggles::vignette_off();
     padmenu::stop();
+    hotkey::stop();
     menu::remove();
     esp::remove();
     spawn::cancel();
@@ -127,6 +128,7 @@ fn run() {
     gamethread::install(&g);
     scriptthread::install(&g);
     menu::install();
+    hotkey::start();
     padmenu::start(&g);
     esp::install(&g);
     let mut steady = 0;
